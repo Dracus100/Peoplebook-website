@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171522"><title>Peoplebook — Make your card</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><a class="brand" href="#"><span class="brandmark">✦</span> peoplebook</a><span class="topnote">A little introduction, entirely your way.</span></header>
+    <section class="intro"><div class="eyebrow">YOUR STORY · YOUR CARD</div><h1>Make a little<br><em>card of yourself.</em></h1><p>Share a few things about yourself. Make it yours, preview it, and send it along.</p></section>
+    <div class="layout">
+      <form id="profileForm" class="formpanel">
+        <section class="section"><div class="sectionhead"><span class="num">01</span><div><h2>The basics</h2><p>Only your name is required.</p></div></div>
+          <label class="field">Name or nickname <span class="required">*</span><input id="name" maxlength="60" required placeholder="What should we call you?"></label>
+          <label class="field">Social link or username<input id="social" maxlength="200" placeholder="Instagram, TikTok, etc."></label>
+          <label class="field">Another social<input id="extra_social" maxlength="200" placeholder="Another way to find you"></label>
+          <label class="field">Phone number<input id="phone" maxlength="40" type="tel" placeholder="Only if you'd like to share"></label>
+          <label class="field">A little about you<textarea id="about" maxlength="600" rows="3" placeholder="What do you enjoy? What's your thing?"></textarea><small>Up to 600 characters.</small></label>
+        </section>
+        <section class="section"><div class="sectionhead"><span class="num">02</span><div><h2>Your look</h2><p>Choose a vibe and colors.</p></div></div>
+          <div class="field"><span class="labeltext">Photo (optional)</span><div class="photoactions"><button type="button" class="choice" id="cameraBtn">Take a photo</button><button type="button" class="choice" id="galleryBtn">Choose from device</button></div><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden><input id="cameraPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="user" hidden><small>JPG, PNG or WebP · compressed to a maximum of 5 MB (photos over 20 MB are not accepted)</small></div>
+          <div class="field"><span class="labeltext">Avatar, if you're not using a photo</span><div class="avatarchoices" id="avatarChoices"></div></div>
+          <div class="field"><span class="labeltext">Theme</span><div class="themes" id="themes"></div></div>
+          <label class="field">Art style<select id="style"><option>Illustration</option><option>Anime-inspired</option><option>Watercolor</option><option>Retro</option><option>Graphic</option></select></label>
+        </section>
+        <section class="section"><div class="sectionhead"><span class="num">03</span><div><h2>Fun details</h2><p>Optional little details.</p></div></div>
+          <label class="field">Your general vibe<select id="energy"><option>Easygoing</option><option>Energetic</option><option>Curious</option><option>Creative</option><option>Funny</option><option>Quiet</option><option>Adventurous</option><option>A little mysterious</option></select></label>
+          <div class="field"><span class="labeltext">A few words about you</span><div class="chips" id="tagChoices"></div></div>
+          <label class="field">Where did you meet? (optional)<select id="met"><option value="">Skip for now</option><option>University</option><option>A party or event</option><option>Through friends</option><option>Online</option><option>Work</option><option>Somewhere unexpected</option></select></label>
+        </section>
+        <div class="submitarea"><p id="status" role="status" aria-live="polite"></p><button type="submit" id="submitBtn">Send my card <span>↗</span></button><p class="privacy">Your card is submitted privately for review. It won't be added to the collection unless the owner approves it.</p></div>
+      </form>
+      <aside class="previewpanel"><div class="previewtop"><span>LIVE PREVIEW</span><span class="spark">✦</span></div><div class="card" id="card"><div class="cardtop"><span id="themeLabel">✧ CELESTIAL</span><span>PEOPLEBOOK</span></div><div class="art" id="art"><div class="ornament">✦</div><div class="avatar" id="avatar">✦</div><div class="artlabel"><small>ONE OF A KIND</small><span id="energyLabel">Easygoing soul</span></div></div><div class="cardbody"><div class="cardname" id="previewName">Your name</div><div class="tags" id="previewTags"></div><p class="previewAbout" id="previewAbout">Every person has a story. This one is just beginning.</p><div class="cardfoot"><span id="previewMet">A NEW CONNECTION</span><span id="previewStyle">ILLUSTRATION</span></div></div></div><div class="previewhint">Your card updates as you fill things in.</div></aside>
+    </div>
+    <footer>PEOPLEBOOK <span>·</span> MADE TO MEET PEOPLE</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
