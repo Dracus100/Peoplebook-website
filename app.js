@@ -1,74 +1,75 @@
-/* Ye Olde Peoplebook submission page. Configure the Supabase project below before use. */
+/* Peoplebook submission page. Configure the Supabase project below before use. */
 const SUPABASE_URL = 'https://rpzpljqzuybmdcodvuys.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_P4OsYomBHVwb9PCv3ynfrA_OUgiYpE3';
 
-// Exact theme keys preserved for Android app compatibility, paired with medieval heraldry labels
+const GOLD = '#DFAC4A';
+const CRIMSON = '#A62C23';
+
 const themes = {
   'Celestial': {
-    colors: ['#1D2440', '#3A4E7A', '#E6C27A'],
-    banner: 'Starlit Order',
-    symbol: '☾',
-    caption: 'ORDER OF THE ASTRAL TOWER',
-    subcaption: 'Guided by starlight & prophecy'
+    colors: ['#171E36', '#33476E', '#E8C474'],
+    banner: 'Cathedral Vigil',
+    caption: 'Sanctuary of the Candlelit Altar',
+    subcaption: 'Illuminated by sacred flame and vow'
   },
   'Adventure': {
-    colors: ['#1B3426', '#2F5E44', '#D9A441'],
-    banner: 'Sherwood',
-    symbol: '⚔',
-    caption: 'RANGERS OF THE GREENWOOD',
-    subcaption: 'Ever seeking uncharted quests'
+    colors: ['#1A291C', '#3A5236', '#D99B38'],
+    banner: 'Misty Greenwood',
+    caption: 'Outriders of the Mistwood',
+    subcaption: 'Riding beneath ancient boughs'
   },
   'Dark Academia': {
-    colors: ['#331D15', '#6B3A26', '#E8CFA2'],
-    banner: 'Scriptorium',
-    symbol: '❧',
-    caption: 'KEEPERS OF THE ANCIENT TOME',
-    subcaption: 'Wisdom inked upon vellum'
+    colors: ['#2B1C14', '#5C3E28', '#E5C687'],
+    banner: 'Storm Sentinel',
+    caption: 'Sworn Knights of the Storm Vigil',
+    subcaption: 'Unyielding through tempest and rain'
   },
   'Cyberpunk': {
-    colors: ['#2B1838', '#5D2E7A', '#7CE8D5'],
-    banner: 'Alchemist',
-    symbol: '⚗',
-    caption: 'GUILD OF ARCANE ALCHEMISTS',
-    subcaption: 'Brewing strange & wondrous sparks'
+    colors: ['#281938', '#5A3378', '#E6B85C'],
+    banner: "Jester's Court",
+    caption: 'Troupe of the Crimson Jester',
+    subcaption: 'Strings of the lute and bells of wit'
   },
   'Botanical': {
-    colors: ['#24331C', '#4C6B38', '#E5D49B'],
-    banner: 'Apothecary',
-    symbol: '❀',
-    caption: 'ROYAL APOTHECARY SOCIETY',
-    subcaption: 'Rooted deep in earth & lore'
+    colors: ['#222B18', '#4D5E32', '#E2C882'],
+    banner: 'Laurel & Briar',
+    caption: 'Keepers of the Crowned Wreath',
+    subcaption: 'Bound in honour and wildflower'
   },
   'Sunset': {
-    colors: ['#4A181D', '#943338', '#F0B865'],
-    banner: 'Crimson Keep',
-    symbol: '♛',
-    caption: 'SENTINELS OF THE CRIMSON KEEP',
-    subcaption: 'Sworn to the golden standard'
+    colors: ['#421414', '#8F2924', '#F0BC5E'],
+    banner: 'Crimson Standard',
+    caption: 'Vanguard of the Royal Battlements',
+    subcaption: "Beneath the queen's high balcony"
   },
   'Ocean': {
-    colors: ['#142E3D', '#255973', '#A3D9D6'],
-    banner: 'Armada',
-    symbol: '⚓',
-    caption: 'MARINERS OF THE HIGH SEAS',
-    subcaption: 'Steady helm in stormy waters'
+    colors: ['#132634', '#2B526B', '#D4C4A8'],
+    banner: 'Longbow Host',
+    caption: 'Yeomen of the Red Cross',
+    subcaption: 'Steady bow against the darkening sky'
   },
   'Monochrome': {
-    colors: ['#232120', '#4D4845', '#D9D0C5'],
-    banner: 'Ironclad',
-    symbol: '🛡',
-    caption: 'KNIGHTS OF THE IRON BASTION',
-    subcaption: 'Unyielding in honor & steel'
+    colors: ['#1D1B1A', '#45413E', '#D6CEC2'],
+    banner: 'Iron Bastion',
+    caption: 'Wardens of Chainmail & Steel',
+    subcaption: 'Tempered in battle and oath'
   }
 };
 
-// Exact avatar keys preserved for Android app compatibility
 const avatars = {
-  Classic: { glyph: '⚜', label: 'Fleur' },
-  Soft:    { glyph: '☁', label: 'Cloud' },
-  Bright:  { glyph: '❀', label: 'Rose' },
-  Minimal: { glyph: '☀', label: 'Sun' },
-  Neutral: { glyph: '♛', label: 'Crown' }
+  Classic: 'Vigil Blade',
+  Soft:    'Plumed Helm',
+  Bright:  'Minstrel Harp',
+  Minimal: 'Longbow',
+  Neutral: "Saint's Crown"
+};
+
+const artStyles = {
+  'Illustration': 'Oil on Canvas',
+  'Watercolor': 'Illuminated Wash',
+  'Retro': 'Woodcut Engraving',
+  'Graphic': 'Stained Glass',
+  'Anime-inspired': 'Gilded Fresco'
 };
 
 const titleForEnergy = {
@@ -84,11 +85,11 @@ const titleForEnergy = {
 
 const commentaryForEnergy = {
   'Energetic': 'Requires zero mead to rally',
-  'Curious': "Asks 'wherefore' forty-seven times",
-  'Creative': 'Hath twelve unfinished tapestries',
+  'Curious': 'Asks wherefore forty-seven times',
+  'Creative': 'Has twelve unfinished tapestries',
   'Funny': 'Carries the entire tavern',
-  'Quiet': "Knows every whisper in the castle",
-  'Adventurous': 'Will propose a midnight crusade',
+  'Quiet': 'Knows every whisper in the castle',
+  'Adventurous': 'Proposes midnight crusades',
   'A little mysterious': 'Suspected of practicing wizardry',
   'Easygoing': 'Stout of heart, easy of company'
 };
@@ -100,21 +101,235 @@ const words = [
 
 let selectedTheme = 'Celestial';
 let selectedAvatar = 'Classic';
+let selectedStyle = 'Illustration';
 let selectedTags = [];
 let photoFile = null;
 let cardFlipped = false;
 
 const $ = id => document.getElementById(id);
 
+/**
+ * Generates custom SVG Coat of Arms crests matching HeraldicShieldArt in MainActivity.kt.
+ */
+function buildShieldSvg(type, accent, bg, size = 44) {
+  const uid = `sh-${type}-${Math.random().toString(36).slice(2, 6)}`;
+  let emblem = '';
+
+  if (type === 'Soft') {
+    // Plumed Helm
+    emblem = `
+      <path d="M50 28 Q68 14 78 30 Q62 32 50 34 Z" fill="${CRIMSON}"/>
+      <circle cx="50" cy="54" r="16" fill="#9AA3AD"/>
+      <rect x="37" y="51" width="26" height="5" fill="#23272B"/>
+      <line x1="50" y1="40" x2="50" y2="68" stroke="${accent}" stroke-width="3"/>
+    `;
+  } else if (type === 'Bright') {
+    // Minstrel Harp
+    emblem = `
+      <path d="M34 66 V30 Q56 38 68 30 L46 66 Z" fill="none" stroke="${accent}" stroke-width="4.5" stroke-linejoin="round"/>
+      <line x1="43" y1="33" x2="40" y2="62" stroke="${accent}" stroke-width="1.8" opacity="0.75"/>
+      <line x1="49" y1="34" x2="46" y2="62" stroke="${accent}" stroke-width="1.8" opacity="0.75"/>
+      <line x1="55" y1="33" x2="52" y2="62" stroke="${accent}" stroke-width="1.8" opacity="0.75"/>
+      <circle cx="68" cy="30" r="5.5" fill="${CRIMSON}"/>
+    `;
+  } else if (type === 'Minimal') {
+    // Longbow
+    emblem = `
+      <path d="M40 24 A28 28 0 0 1 40 76" fill="none" stroke="${accent}" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="52" y1="26" x2="52" y2="74" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+      <line x1="30" y1="50" x2="74" y2="50" stroke="${CRIMSON}" stroke-width="4" stroke-linecap="round"/>
+    `;
+  } else if (type === 'Neutral') {
+    // Saint's Crown
+    emblem = `
+      <circle cx="50" cy="50" r="23" fill="none" stroke="${accent}" stroke-width="2.5" opacity="0.35"/>
+      <path d="M30 60 L28 38 L40 48 L50 32 L60 48 L72 38 L70 60 Z" fill="${accent}"/>
+      <circle cx="50" cy="52" r="3.5" fill="${CRIMSON}"/>
+    `;
+  } else {
+    // Vigil Blade
+    emblem = `
+      <line x1="50" y1="22" x2="50" y2="76" stroke="#D6DCE2" stroke-width="6" stroke-linecap="round"/>
+      <line x1="32" y1="38" x2="68" y2="38" stroke="${accent}" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="50" cy="22" r="5.5" fill="${CRIMSON}"/>
+    `;
+  }
+
+  return `
+    <svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <radialGradient id="${uid}" cx="42%" cy="38%" r="65%">
+          <stop offset="0%" stop-color="${bg}" stop-opacity="0.96"/>
+          <stop offset="100%" stop-color="#0A0807"/>
+        </radialGradient>
+      </defs>
+      <path d="M15 12 H85 V50 C85 76 50 90 50 93 C50 90 15 76 15 50 Z"
+            fill="url(#${uid})" stroke="${accent}" stroke-width="5.5"/>
+      <path d="M15 12 H85 V50 C85 76 50 90 50 93 C50 90 15 76 15 50 Z"
+            fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.8"/>
+      ${emblem}
+    </svg>
+  `;
+}
+
+/**
+ * Generates custom SVG oil-painting banner scenes matching BannerSceneIllustration in MainActivity.kt.
+ */
+function buildBannerSceneSvg(themeKey, styleKey, className = 'art-svg') {
+  const t = themes[themeKey] || themes['Celestial'];
+  const [c1, c2, accent] = t.colors;
+  const uid = `${themeKey.replace(/\s+/g, '')}-${styleKey.replace(/\s+/g, '')}-${Math.random().toString(36).slice(2, 6)}`;
+
+  let scene = '';
+  if (themeKey === 'Celestial') {
+    scene = `
+      <circle cx="228" cy="63" r="45" fill="none" stroke="${accent}" stroke-width="3" opacity="0.32"/>
+      <circle cx="228" cy="63" r="30" fill="none" stroke="${accent}" stroke-width="2" opacity="0.18"/>
+      <circle cx="228" cy="63" r="28" fill="#FFE599" opacity="0.32"/>
+      <circle cx="66" cy="36" r="3" fill="${accent}" opacity="0.85"/>
+      <circle cx="132" cy="27" r="3" fill="${accent}" opacity="0.85"/>
+      <circle cx="168" cy="45" r="3" fill="${accent}" opacity="0.85"/>
+    `;
+  } else if (themeKey === 'Adventure') {
+    scene = `
+      <rect width="300" height="150" fill="#D8D5C8" opacity="0.1"/>
+      <path d="M276 150 Q252 82 270 22 M258 78 Q204 63 162 33 M216 57 Q186 39 192 18"
+            fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round" opacity="0.48"/>
+      <path d="M222 72 Q246 51 267 66 Q240 75 222 72 Z" fill="${CRIMSON}" opacity="0.85"/>
+    `;
+  } else if (themeKey === 'Dark Academia') {
+    scene = `
+      <path d="M0 150 V114 Q150 93 300 117 V150 Z" fill="#000000" opacity="0.52"/>
+      <line x1="228" y1="39" x2="228" y2="126" stroke="#D6DCE2" stroke-width="5" opacity="0.65"/>
+      <line x1="207" y1="63" x2="249" y2="63" stroke="${accent}" stroke-width="4" opacity="0.8"/>
+      <g stroke="#FFFFFF" stroke-width="1.5" opacity="0.14">
+        <line x1="45" y1="15" x2="31" y2="102"/><line x1="69" y1="15" x2="55" y2="102"/>
+        <line x1="93" y1="15" x2="79" y2="102"/><line x1="117" y1="15" x2="103" y2="102"/>
+        <line x1="141" y1="15" x2="127" y2="102"/><line x1="165" y1="15" x2="151" y2="102"/>
+        <line x1="189" y1="15" x2="175" y2="102"/><line x1="213" y1="15" x2="199" y2="102"/>
+        <line x1="237" y1="15" x2="223" y2="102"/><line x1="261" y1="15" x2="247" y2="102"/>
+      </g>
+    `;
+  } else if (themeKey === 'Cyberpunk') {
+    scene = `
+      <path d="M180 150 V82 A48 61 0 0 1 276 82 V150" fill="none" stroke="${accent}" stroke-width="5" opacity="0.34"/>
+      <polygon points="228,45 246,69 228,93 210,69" fill="${CRIMSON}" opacity="0.55"/>
+    `;
+  } else if (themeKey === 'Botanical') {
+    const blossoms = [0, 1, 2, 3, 4, 5].map(i => {
+      const a = i * 0.45;
+      const bx = (228 + 39 * Math.cos(a)).toFixed(1);
+      const by = (72 + 39 * Math.sin(a)).toFixed(1);
+      return `<circle cx="${bx}" cy="${by}" r="10" fill="${accent}" opacity="0.35"/><circle cx="${bx}" cy="${by}" r="5" fill="${CRIMSON}" opacity="0.45"/>`;
+    }).join('');
+    scene = blossoms;
+  } else if (themeKey === 'Sunset') {
+    scene = `
+      <rect x="0" y="93" width="300" height="57" fill="#000000" opacity="0.48"/>
+      <rect x="216" y="51" width="48" height="99" fill="#000000" opacity="0.55"/>
+      <polygon points="210,51 240,21 270,51" fill="#000000" opacity="0.62"/>
+      <polygon points="240,21 282,27 240,34.5" fill="${CRIMSON}" opacity="0.9"/>
+    `;
+  } else if (themeKey === 'Ocean') {
+    scene = `
+      <g stroke="${accent}" stroke-width="2.5" opacity="0.42">
+        <line x1="168" y1="24" x2="194" y2="78"/><line x1="192" y1="24" x2="218" y2="78"/>
+        <line x1="216" y1="24" x2="242" y2="78"/><line x1="240" y1="24" x2="266" y2="78"/>
+      </g>
+      <g stroke="#000000" stroke-width="7" opacity="0.52">
+        <line x1="186" y1="150" x2="200" y2="84"/><line x1="213" y1="150" x2="227" y2="84"/>
+        <line x1="240" y1="150" x2="254" y2="84"/><line x1="267" y1="150" x2="281" y2="84"/>
+      </g>
+    `;
+  } else {
+    scene = `
+      <line x1="186" y1="0" x2="288" y2="150" stroke="#FFFFFF" stroke-width="22" opacity="0.16"/>
+      <line x1="228" y1="0" x2="318" y2="150" stroke="${accent}" stroke-width="10" opacity="0.22"/>
+    `;
+  }
+
+  let styleOverlay = '';
+  if (styleKey === 'Graphic') {
+    styleOverlay = `
+      <g stroke="#000000" stroke-width="3" opacity="0.42">
+        <line x1="0" y1="0" x2="135" y2="150"/>
+        <line x1="105" y1="0" x2="255" y2="150"/>
+        <line x1="225" y1="0" x2="75" y2="150"/>
+      </g>
+    `;
+  } else if (styleKey === 'Retro') {
+    styleOverlay = `
+      <defs>
+        <pattern id="hatch-${uid}" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#000000" stroke-width="2" opacity="0.24"/>
+        </pattern>
+      </defs>
+      <rect width="300" height="150" fill="url(#hatch-${uid})"/>
+    `;
+  } else if (styleKey === 'Watercolor') {
+    styleOverlay = `<circle cx="84" cy="52" r="95" fill="${accent}" opacity="0.22"/>`;
+  } else if (styleKey === 'Anime-inspired') {
+    styleOverlay = `<polygon points="30,0 108,0 204,150 126,150" fill="#FFFFFF" opacity="0.14"/>`;
+  } else {
+    styleOverlay = `<rect width="300" height="150" fill="url(#vig-${uid})"/>`;
+  }
+
+  return `
+    <svg class="${className}" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+        <radialGradient id="glow-${uid}" cx="74%" cy="34%" r="55%">
+          <stop offset="0%" stop-color="${accent}" stop-opacity="0.26"/>
+          <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="vig-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+          <stop offset="50%" stop-color="#000000" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.46"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="150" fill="url(#bg-${uid})"/>
+      <rect width="300" height="150" fill="url(#glow-${uid})"/>
+      ${scene}
+      ${styleOverlay}
+      <circle cx="10" cy="10" r="2.8" fill="${GOLD}" opacity="0.65"/>
+      <circle cx="290" cy="10" r="2.8" fill="${GOLD}" opacity="0.65"/>
+      <circle cx="10" cy="140" r="2.8" fill="${GOLD}" opacity="0.65"/>
+      <circle cx="290" cy="140" r="2.8" fill="${GOLD}" opacity="0.65"/>
+    </svg>
+  `;
+}
+
 function renderChoices() {
+  const activeT = themes[selectedTheme] || themes['Celestial'];
+
+  $('clearPhotoBtn').hidden = !photoFile;
+
   $('avatarChoices').innerHTML = Object.entries(avatars)
-    .map(([key, info]) =>
-      `<button type="button" class="choice ${key === selectedAvatar && !photoFile ? 'selected' : ''}" data-avatar="${key}">${info.glyph} ${info.label}</button>`
-    ).join('');
+    .map(([key, label]) => {
+      const isSel = key === selectedAvatar && !photoFile;
+      return `
+        <button type="button" class="shieldchoice ${isSel ? 'selected' : ''}" data-avatar="${key}">
+          ${buildShieldSvg(key, isSel ? GOLD : activeT.colors[2], activeT.colors[0], 40)}
+          <span>${label}</span>
+        </button>
+      `;
+    }).join('');
 
   $('themes').innerHTML = Object.entries(themes)
-    .map(([key, t]) =>
-      `<button type="button" class="themechoice ${key === selectedTheme ? 'selected' : ''}" data-theme="${key}"><span class="swatch" style="--c1:${t.colors[0]};--c2:${t.colors[1]}"></span>${t.banner}</button>`
+    .map(([key, t]) => `
+      <button type="button" class="themechoice ${key === selectedTheme ? 'selected' : ''}" data-theme="${key}">
+        ${buildBannerSceneSvg(key, selectedStyle, 'bannerthumb')}
+        <span class="bannerlabel">${t.banner}</span>
+      </button>
+    `).join('');
+
+  $('styleChoices').innerHTML = Object.entries(artStyles)
+    .map(([key, label]) =>
+      `<button type="button" class="chip ${key === selectedStyle ? 'selected' : ''}" data-style="${key}">${label}</button>`
     ).join('');
 
   $('tagChoices').innerHTML = words
@@ -123,46 +338,87 @@ function renderChoices() {
     ).join('');
 }
 
+function resolveRoyalTitle() {
+  const energy = $('energy').value;
+  const hon = $('honorific').value;
+  const base = titleForEnergy[energy] || 'Sworn Companion of Good Cheer';
+  if (!hon) return base;
+  if (hon === 'Sir' || hon === 'Lady') return `${hon} ${base}`;
+  return `${hon} · ${base}`;
+}
+
+function normalizeInstagram(input) {
+  const value = input.trim();
+  if (!value) return '';
+  if (/^https?:\/\//i.test(value)) return value;
+  const username = value.replace(/^@/, '');
+  if (/^[A-Za-z0-9._]{1,30}$/.test(username)) {
+    return `https://www.instagram.com/${username}/`;
+  }
+  return value;
+}
+
+function normalizeWhatsApp(input) {
+  const value = input.trim();
+  if (!value) return '';
+  if (/^(https?:\/\/|whatsapp:)/i.test(value)) return value;
+  const international = value.startsWith('+') || value.startsWith('00');
+  if (!international) return value;
+  let digits = value.replace(/\D/g, '');
+  if (value.startsWith('00')) digits = digits.slice(2);
+  return digits.length >= 7 ? `https://wa.me/${digits}` : value;
+}
+
 function preview() {
   const t = themes[selectedTheme] || themes['Celestial'];
   const energy = $('energy').value;
   const nameVal = $('name').value.trim() || 'Thy Name';
-  const aboutVal = $('about').value.trim() || 'A mysterious traveler whose deeds remain unwritten in the royal archives.';
-  const metVal = $('met').value ? $('met').value.toUpperCase() : 'UNMARKED CROSSROADS';
-  const styleVal = 'ILLUMINATED IN ' + $('style').value.toUpperCase();
-  const royalTitle = titleForEnergy[energy] || 'Sworn Companion of Good Cheer';
+  const aboutVal = $('about').value.trim() || 'A traveler whose deeds remain unrecorded in the royal archives.';
+  const styleDisplay = artStyles[selectedStyle] || selectedStyle;
+  const royalTitle = resolveRoyalTitle();
 
   const cardEl = $('card');
+  cardEl.className = `card style-${selectedStyle}`;
   cardEl.style.setProperty('--c1', t.colors[0]);
   cardEl.style.setProperty('--c2', t.colors[1]);
   cardEl.style.setProperty('--c3', t.colors[2]);
 
   if (!cardFlipped) {
+    const avatarContent = photoFile
+      ? `<img id="previewImg" alt="Portrait">`
+      : buildShieldSvg(selectedAvatar, t.colors[2], t.colors[0], 48);
+
     cardEl.innerHTML = `
       <div class="cardinner">
         <div class="cardtop">
-          <span>⚜ ${t.banner.toUpperCase()}</span>
-          <span>ROYAL FOLIO</span>
+          <span class="cardtop-left">FOLIO · PROOF</span>
+          <span class="cardtop-right">
+            <span class="cardtop-diamond"></span>
+            <span>${escapeHtml(t.banner)}</span>
+          </span>
         </div>
         <div class="art">
-          <div class="cornercross">✠</div>
-          <div class="ornament">${t.symbol}</div>
-          <div class="avatar" id="avatar">${photoFile ? '<img id="previewImg" alt="Portrait">' : avatars[selectedAvatar].glyph}</div>
+          ${buildBannerSceneSvg(selectedTheme, selectedStyle, 'art-svg')}
           <div class="artlabel">
-            <small>${t.caption}</small>
-            <span>${t.subcaption}</span>
+            <small>${escapeHtml(t.caption)}</small>
+            <span>${escapeHtml(t.subcaption)}</span>
           </div>
         </div>
-        <div class="cardbody">
-          <div class="cardname">${escapeHtml(nameVal)}</div>
-          <div class="cardsubtitle">${royalTitle}</div>
-          <div class="tags">${selectedTags.map(w => `<span class="tag">${escapeHtml(w)}</span>`).join('')}</div>
-          <div class="storylabel">❧ THE BARD'S TALE</div>
-          <p class="previewAbout">${escapeHtml(aboutVal)}</p>
-          <div class="cardfoot">
-            <span>${escapeHtml(metVal)}</span>
-            <span>${escapeHtml(styleVal)}</span>
+        <div class="identityrow">
+          <div class="avatar-ring">
+            <div class="avatar" id="avatar">${avatarContent}</div>
           </div>
+          <div class="identitytext">
+            <div class="cardname">${escapeHtml(nameVal)}</div>
+            <div class="cardsubtitle">${escapeHtml(royalTitle)}</div>
+          </div>
+        </div>
+        ${selectedTags.length ? `<div class="tags">${selectedTags.slice(0, 3).map(w => `<span class="tag">${escapeHtml(w)}</span>`).join('')}</div>` : ''}
+        <div class="storylabel">Chronicle</div>
+        <p class="previewAbout">${escapeHtml(aboutVal)}</p>
+        <div class="cardfoot">
+          <span>${escapeHtml(styleDisplay)}</span>
+          <span style="color:var(--gold)">Turn parchment ⇄</span>
         </div>
       </div>
     `;
@@ -174,24 +430,20 @@ function preview() {
     cardEl.innerHTML = `
       <div class="cardinner">
         <div class="cardtop">
-          <span>VERSO // HERALDIC ATTRIBUTES</span>
-          <span>FOLIO PROOF</span>
+          <span>Verso Seal &amp; Attributes</span>
+          <span class="cardtop-left">FOLIO · PROOF</span>
         </div>
-        <div class="cardbody" style="min-height: 365px; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div class="verso-box">
-              <div class="verso-row"><span>HUMOUR</span><span>${escapeHtml(energy)}</span></div>
-              <div class="verso-row"><span>DIAGNOSIS</span><span style="color:var(--text)">${commentaryForEnergy[energy] || ''}</span></div>
-              <div class="verso-row"><span>BANNER</span><span>${t.banner}</span></div>
-              <div class="verso-row"><span>CROSSROADS</span><span>${escapeHtml($('met').value || 'An unmarked crossroads')}</span></div>
-            </div>
-            <div class="storylabel">❧ SCRIBE'S NOTE</div>
-            <p class="previewAbout" style="font-style: italic;">Upon approval by the Keeper, this folio shall be bound into Ye Olde Peoplebook.</p>
-          </div>
-          <div class="cardfoot">
-            <span>SEALED BY ORDER OF THE REALM</span>
-            <span style="color:var(--gold)">TURN BACK ↺</span>
-          </div>
+        <div class="verso-box">
+          <div class="verso-row"><span>Humour</span><span>${escapeHtml(energy)}</span></div>
+          <div class="verso-row"><span>Augury</span><span style="color:var(--text)">${escapeHtml(commentaryForEnergy[energy] || '')}</span></div>
+          <div class="verso-row"><span>Medium</span><span>${escapeHtml(styleDisplay)}</span></div>
+          <div class="verso-row"><span>Crossroads</span><span>${escapeHtml($('met').value || 'Unspecified')}</span></div>
+        </div>
+        <div class="storylabel">Sealed marginalia</div>
+        <p class="previewAbout" style="font-style: italic;">Upon approval by the Keeper, this folio shall be sealed into the Royal Codex.</p>
+        <div class="cardfoot">
+          <span>Fellowship</span>
+          <span style="color:var(--gold)">Turn recto ⇄</span>
         </div>
       </div>
     `;
@@ -209,6 +461,31 @@ preview();
 
 $('card').addEventListener('click', () => {
   cardFlipped = !cardFlipped;
+  preview();
+});
+
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('Erase all filled fields and start a fresh folio?')) return;
+  $('profileForm').reset();
+  selectedTheme = 'Celestial';
+  selectedAvatar = 'Classic';
+  selectedStyle = 'Illustration';
+  selectedTags = [];
+  photoFile = null;
+  cardFlipped = false;
+  $('status').textContent = '';
+  renderChoices();
+  preview();
+});
+
+$('castHeraldryBtn').addEventListener('click', () => {
+  const themeKeys = Object.keys(themes);
+  const styleKeys = Object.keys(artStyles);
+  const avatarKeys = Object.keys(avatars);
+  selectedTheme = themeKeys[Math.floor(Math.random() * themeKeys.length)];
+  selectedStyle = styleKeys[Math.floor(Math.random() * styleKeys.length)];
+  selectedAvatar = avatarKeys[Math.floor(Math.random() * avatarKeys.length)];
+  renderChoices();
   preview();
 });
 
@@ -232,6 +509,14 @@ $('themes').addEventListener('click', e => {
   preview();
 });
 
+$('styleChoices').addEventListener('click', e => {
+  const b = e.target.closest('[data-style]');
+  if (!b) return;
+  selectedStyle = b.dataset.style;
+  renderChoices();
+  preview();
+});
+
 $('tagChoices').addEventListener('click', e => {
   const b = e.target.closest('[data-tag]');
   if (!b) return;
@@ -241,10 +526,18 @@ $('tagChoices').addEventListener('click', e => {
   preview();
 });
 
-['name', 'about', 'energy', 'met', 'style'].forEach(id => $(id).addEventListener('input', preview));
+['name', 'about', 'energy', 'met', 'honorific'].forEach(id => $(id).addEventListener('input', preview));
 
 $('galleryBtn').addEventListener('click', () => $('photo').click());
 $('cameraBtn').addEventListener('click', () => $('cameraPhoto').click());
+$('clearPhotoBtn').addEventListener('click', () => {
+  photoFile = null;
+  $('photo').value = '';
+  $('cameraPhoto').value = '';
+  $('status').textContent = '';
+  renderChoices();
+  preview();
+});
 
 function handlePhotoChange(input) {
   const f = input.files[0];
@@ -255,7 +548,7 @@ function handlePhotoChange(input) {
     return;
   }
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) {
-    $('status').textContent = 'The court painters only accept JPG, PNG, or WebP tapestries.';
+    $('status').textContent = 'The court painters only accept JPG, PNG, or WebP portraits.';
     input.value = '';
     photoFile = null;
     renderChoices();
@@ -263,7 +556,7 @@ function handlePhotoChange(input) {
     return;
   }
   if (f.size > 20 * 1024 * 1024) {
-    $('status').textContent = 'This tapestry exceeds 20 MB. Please choose a lighter portrait.';
+    $('status').textContent = 'This portrait exceeds 20 MB. Please choose a lighter file.';
     input.value = '';
     photoFile = null;
     renderChoices();
@@ -281,13 +574,6 @@ function handlePhotoChange(input) {
 
 $('photo').addEventListener('change', () => handlePhotoChange($('photo')));
 $('cameraPhoto').addEventListener('change', () => handlePhotoChange($('cameraPhoto')));
-
-function cleanSocial(v) {
-  const s = v.trim();
-  if (!s) return '';
-  if (/^https?:\/\//i.test(s)) return s;
-  return s;
-}
 
 async function compressPhoto(file) {
   if (!('createImageBitmap' in window)) {
@@ -350,7 +636,7 @@ $('profileForm').addEventListener('submit', async e => {
 
   const btn = $('submitBtn');
   btn.disabled = true;
-  btn.textContent = 'Dispatching Carrier Pigeon…';
+  btn.textContent = 'Dispatching to Castle Rookery…';
 
   try {
     let photo_path = '';
@@ -362,15 +648,16 @@ $('profileForm').addEventListener('submit', async e => {
     const payload = {
       status: 'pending',
       name: $('name').value.trim(),
-      social: cleanSocial($('social').value),
-      extra_social: cleanSocial($('extra_social').value),
+      social: normalizeInstagram($('social').value),
+      extra_social: normalizeWhatsApp($('extra_social').value),
       phone: $('phone').value.trim(),
       about: $('about').value.trim(),
       tags: selectedTags.join(' · '),
       energy: $('energy').value,
+      title: resolveRoyalTitle(),
       met: $('met').value,
       theme: selectedTheme,
-      style: $('style').value,
+      style: selectedStyle,
       avatar: selectedAvatar,
       photo_path
     };
@@ -396,8 +683,8 @@ $('profileForm').addEventListener('submit', async e => {
     $('profileForm').innerHTML = `
       <div class="success">
         <div class="symbol">🕊</div>
-        <h2>Thy Pigeon Hath Taken Flight!</h2>
-        <p>Thy illuminated folio has arrived at the Royal Rookery for review. Once the Keeper grants audience, thou shalt be bound into the Codex.</p>
+        <h2>Thy Scroll Hath Arrived!</h2>
+        <p>Thy illuminated folio has reached the Castle Rookery for review. Once the Keeper grants audience, thou shalt be bound into the Royal Codex.</p>
         <p>Thou mayest safely close this parchment now.</p>
       </div>
     `;
@@ -405,6 +692,6 @@ $('profileForm').addEventListener('submit', async e => {
     console.error(err);
     $('status').textContent = 'Alas, a mishap occurred! ' + (err.message || 'Please try again.');
     btn.disabled = false;
-    btn.innerHTML = 'Affix Seal &amp; Dispatch Pigeon <span>⚜</span>';
+    btn.innerHTML = 'Seal &amp; Dispatch to Rookery <span>⚜</span>';
   }
 });

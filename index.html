@@ -3,117 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#13100E">
-  <title>Ye Olde Peoplebook — Inscribe Thy Folio</title>
+  <meta name="theme-color" content="#110D0A">
+  <title>Peoplebook — Inscribe Thy Folio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="shell">
     <header class="top">
       <div class="brandwrap">
-        <a class="brand" href="#"><span class="brandmark">⚜</span> YE OLDE PEOPLEBOOK</a>
-        <span class="waxstamp">ROYAL LEDGER</span>
+        <a class="brand" href="#">
+          <span class="brand-diamond" aria-hidden="true"></span>
+          <span>Peoplebook</span>
+        </a>
+        <span class="waxstamp">ROYAL CODEX</span>
       </div>
-      <span class="topnote">Chronicles of allies, bards &amp; tavern regulars</span>
+      <span class="topnote">Chronicles of allies, bards &amp; sworn companions</span>
     </header>
 
     <section class="intro">
       <div class="eyebrow">ROYAL PROCLAMATION · REALM CENSUS</div>
       <h1>Inscribe thy<br><em>illuminated folio.</em></h1>
-      <p>Dip thy quill in ink, choose thy house banner, inspect thy live parchment proof, and dispatch it by carrier pigeon.</p>
+      <p>Dip thy quill in iron-gall ink, choose thy house banner &amp; coat of arms, inspect thy live parchment proof, and dispatch it to the Castle Rookery.</p>
     </section>
 
     <div class="layout">
       <form id="profileForm" class="formpanel">
+        <!-- SECTION I: Identity & Title -->
         <section class="section">
           <div class="sectionhead">
             <span class="num">I</span>
-            <div>
-              <h2>Name &amp; Legend</h2>
-              <p>Only thy given name or tavern epithet is required by royal decree.</p>
+            <div class="sectionhead-text">
+              <h2>Identity &amp; Title</h2>
+              <p>Only a name or epithet is required to seal the parchment.</p>
             </div>
+            <button type="button" class="iconbtn" id="resetBtn" title="Clear parchment" aria-label="Clear parchment">↻</button>
           </div>
 
           <label class="field">
-            Given name or tavern epithet <span class="required">*</span>
-            <input id="name" maxlength="60" required placeholder="e.g., Sir Cedric, Lady Isolde">
+            Name or epithet <span class="required">*</span>
+            <input id="name" maxlength="60" required placeholder="Cedric, Isolde, Robin">
           </label>
 
           <label class="field">
-            Heraldry (Instagram or primary scroll)
-            <input id="social" maxlength="200" placeholder="@handle or royal scroll link">
+            Title archetype
+            <select id="honorific">
+              <option value="">Auto from Humour</option>
+              <option value="Sir">Sir / Knight</option>
+              <option value="Lady">Lady / Dame</option>
+              <option value="Archmage">Archmage / Alchemist</option>
+              <option value="Grand Bard">Grand Bard</option>
+              <option value="Ranger">Shadow Ranger</option>
+              <option value="Tavern Regular">Tavern Regular</option>
+            </select>
           </label>
 
           <label class="field">
-            Raven Post (WhatsApp or second dispatch)
-            <input id="extra_social" maxlength="200" placeholder="+49… or another way to summon thee">
-          </label>
-
-          <label class="field">
-            War Horn (Phone number)
-            <input id="phone" maxlength="40" type="tel" placeholder="Only if thou wishest to be summoned">
-          </label>
-
-          <label class="field">
-            The Bard's Tale (A little about thee)
-            <textarea id="about" maxlength="600" rows="3" placeholder="What quests, hobbies, or suspicious potions art thou known for?"></textarea>
+            Chronicle
+            <textarea id="about" maxlength="600" rows="3" placeholder="Deeds, stories, or memorable details…"></textarea>
             <small>Up to 600 runes of parchment space.</small>
           </label>
         </section>
 
+        <!-- SECTION II: Dispatch & Contact -->
         <section class="section">
           <div class="sectionhead">
             <span class="num">II</span>
-            <div>
-              <h2>Heraldry &amp; Portraiture</h2>
-              <p>Choose thy house banner colors, crest, and illumination medium.</p>
+            <div class="sectionhead-text">
+              <h2>Dispatch &amp; Contact</h2>
+              <p>Optional raven posts &amp; handles so the Keeper may summon thee.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            Instagram
+            <input id="social" maxlength="200" placeholder="@handle or profile link">
+          </label>
+
+          <label class="field">
+            WhatsApp
+            <input id="extra_social" maxlength="200" placeholder="+49… or wa.me link">
+          </label>
+
+          <label class="field">
+            Phone
+            <input id="phone" maxlength="40" type="tel" placeholder="Only if thou wishest to be summoned">
+          </label>
+        </section>
+
+        <!-- SECTION III: Heraldry & Oil Portraiture -->
+        <section class="section">
+          <div class="sectionhead">
+            <span class="num">III</span>
+            <div class="sectionhead-text">
+              <h2>Heraldry &amp; Oil Portraiture</h2>
+              <p>Select thy coat of arms crest, house banner scene, and art finish.</p>
             </div>
           </div>
 
           <div class="field">
             <span class="labeltext">Painted Portrait (optional)</span>
             <div class="photoactions">
-              <button type="button" class="choice" id="cameraBtn">📷 Commission Sketch</button>
-              <button type="button" class="choice" id="galleryBtn">🖼 Select Tapestry</button>
+              <button type="button" class="choice" id="cameraBtn">Capture portrait</button>
+              <button type="button" class="choice" id="galleryBtn">Choose from gallery</button>
+              <button type="button" class="choice danger-outline" id="clearPhotoBtn" hidden>Remove portrait</button>
             </div>
             <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
             <input id="cameraPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="user" hidden>
-            <small>JPG, PNG or WebP · compressed to 5 MB max (portraits over 20 MB are rejected by the court).</small>
+            <small>JPG, PNG or WebP · compressed to 5 MB max (portraits over 20 MB are rejected).</small>
           </div>
 
           <div class="field">
-            <span class="labeltext">Coat of Arms Emblem (if no portrait is hung)</span>
+            <span class="labeltext">Coat of arms crest (shown if no portrait is hung)</span>
             <div class="avatarchoices" id="avatarChoices"></div>
           </div>
 
           <div class="field">
-            <span class="labeltext">House Banner Colors</span>
+            <span class="labeltext">House banner scene</span>
             <div class="themes" id="themes"></div>
           </div>
 
-          <label class="field">
-            Illumination Medium
-            <select id="style">
-              <option value="Illustration">Illustration</option>
-              <option value="Anime-inspired">Anime-inspired</option>
-              <option value="Watercolor">Watercolor</option>
-              <option value="Retro">Retro</option>
-              <option value="Graphic">Graphic</option>
-            </select>
-          </label>
+          <div class="field">
+            <span class="labeltext">Art finish</span>
+            <div class="chips" id="styleChoices"></div>
+          </div>
+
+          <button type="button" class="choice castbtn" id="castHeraldryBtn">↻ Cast new heraldry</button>
         </section>
 
+        <!-- SECTION IV: Humour & Origin -->
         <section class="section">
           <div class="sectionhead">
-            <span class="num">III</span>
-            <div>
-              <h2>Temperament &amp; Origin</h2>
+            <span class="num">IV</span>
+            <div class="sectionhead-text">
+              <h2>Humour &amp; Origin</h2>
               <p>Optional courtly details for the royal scribe.</p>
             </div>
           </div>
 
           <label class="field">
-            Dominant Humour &amp; Temperament
+            Humour
             <select id="energy">
               <option value="Easygoing">Easygoing (Stout of heart)</option>
               <option value="Energetic">Energetic (Perpetually caffeinated)</option>
@@ -127,28 +155,28 @@
           </label>
 
           <div class="field">
-            <span class="labeltext">Virtues &amp; Quirks</span>
+            <span class="labeltext">Traits</span>
             <div class="chips" id="tagChoices"></div>
           </div>
 
           <label class="field">
-            Where Paths Crossed (optional)
+            Crossroads met
             <select id="met">
               <option value="">Skip for now</option>
-              <option value="University">University (The Academy)</option>
-              <option value="A party or event">A party or event (Grand Banquet)</option>
-              <option value="Through friends">Through friends (Mutual Fellowship)</option>
-              <option value="Online">Online (Mystic Ether)</option>
-              <option value="Work">Work (The Craft Guild)</option>
-              <option value="Somewhere unexpected">Somewhere unexpected (Unmarked Crossroads)</option>
+              <option value="University">University</option>
+              <option value="A party or event">A party or event</option>
+              <option value="Through friends">Through friends</option>
+              <option value="Online">Online</option>
+              <option value="Work">Work</option>
+              <option value="Somewhere unexpected">Somewhere unexpected</option>
             </select>
           </label>
         </section>
 
         <div class="submitarea">
           <p id="status" role="status" aria-live="polite"></p>
-          <button type="submit" id="submitBtn">Affix Seal &amp; Dispatch Pigeon <span>⚜</span></button>
-          <p class="privacy">Thy scroll is delivered privately to the Royal Rookery. It shall not enter the Codex until the Keeper grants audience.</p>
+          <button type="submit" id="submitBtn">Seal &amp; Dispatch to Rookery <span>⚜</span></button>
+          <p class="privacy">Thy scroll is delivered privately to the Castle Rookery. It shall not enter the Codex until the Keeper grants audience.</p>
         </div>
       </form>
 
@@ -158,44 +186,13 @@
           <span class="spark">⚜</span>
         </div>
 
-        <div class="card" id="card">
-          <div class="cardinner">
-            <div class="cardtop">
-              <span id="themeLabel">⚜ STARLIT ORDER</span>
-              <span>ROYAL FOLIO</span>
-            </div>
+        <div class="card" id="card"></div>
 
-            <div class="art" id="art">
-              <div class="cornercross">✠</div>
-              <div class="ornament" id="ornament">☾</div>
-              <div class="avatar" id="avatar">⚜</div>
-              <div class="artlabel">
-                <small id="bannerCaption">ORDER OF THE ASTRAL TOWER</small>
-                <span id="energyLabel">Sworn Companion of Good Cheer</span>
-              </div>
-            </div>
-
-            <div class="cardbody">
-              <div class="cardname" id="previewName">Thy Name</div>
-              <div class="cardsubtitle" id="previewTitle">Sworn Companion of Good Cheer</div>
-              <div class="tags" id="previewTags"></div>
-
-              <div class="storylabel">❧ THE BARD'S TALE</div>
-              <p class="previewAbout" id="previewAbout">A mysterious traveler whose deeds remain unwritten in the royal archives.</p>
-
-              <div class="cardfoot">
-                <span id="previewMet">UNMARKED CROSSROADS</span>
-                <span id="previewStyle">ILLUMINATED IN ILLUSTRATION</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="previewhint">Tap or click the folio above to turn the parchment over ↻</div>
+        <div class="previewhint">Tap or click the folio above to turn parchment ↻</div>
       </aside>
     </div>
 
-    <footer>YE OLDE PEOPLEBOOK <span>⚜</span> SEALED BY ORDER OF THE REALM</footer>
+    <footer>PEOPLEBOOK <span>⚜</span> SEALED BY ORDER OF THE REALM</footer>
   </main>
   <script src="app.js"></script>
 </body>
