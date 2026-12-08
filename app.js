@@ -695,3 +695,119 @@ $('profileForm').addEventListener('submit', async e => {
     btn.innerHTML = 'Seal &amp; Dispatch to Rookery <span>⚜</span>';
   }
 });
+
+/* ================= PRIVATE OWNER CARD =================
+   QR tokens are placed in the URL fragment (#card=...), so they are not sent
+   automatically in HTTP requests or normal referrer headers. The token is sent
+   only in the POST body to the verification Edge Function. */
+(async function openPrivateOwnerCardIfRequested() {
+  const fragment = location.hash.startsWith('#') ? location.hash.slice(1) : '';
+  const token = new URLSearchParams(fragment).get('card');
+  if (!token) return;
+
+  // Remove the bearer token from the visible address bar/history as soon as read.
+  history.replaceState(null, '', location.pathname + location.search);
+
+  const css = `
+    body.private-owner-mode { min-height:100vh; display:grid; place-items:center; padding:24px; }
+    .private-owner-shell { width:min(100%,520px); margin:auto; }
+    .private-owner-panel { background:var(--panel); border:1px solid var(--line-strong); border-radius:18px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.42); }
+    .private-owner-art { min-height:150px; display:grid; place-items:center; background:radial-gradient(circle at 50% 20%,rgba(223,172,74,.22),transparent 58%),linear-gradient(135deg,#211810,#39251a); border-bottom:1px solid var(--line); }
+    .private-owner-avatar { width:104px; height:104px; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:#1b1511; border:2px solid var(--gold); box-shadow:0 0 0 7px rgba(223,172,74,.10); }
+    .private-owner-avatar img { width:100%; height:100%; display:block; object-fit:cover; }
+    .private-owner-content { padding:28px; text-align:center; }
+    .private-owner-eyebrow { color:var(--gold); letter-spacing:.18em; font:700 10px Cinzel,serif; text-transform:uppercase; }
+    .private-owner-name { color:var(--text); font:700 clamp(25px,7vw,34px) Cinzel,serif; margin:12px 0 8px; overflow-wrap:anywhere; }
+    .private-owner-copy { color:var(--secondary); font:14px/1.7 Lora,serif; margin:0 auto 22px; max-width:34ch; }
+    .private-owner-links { display:grid; gap:11px; }
+    .private-owner-link { display:block; padding:14px 18px; border-radius:8px; text-decoration:none; font:700 13px Cinzel,serif; letter-spacing:.04em; }
+    .private-owner-link.primary { color:#17110a; background:var(--gold); }
+    .private-owner-link.secondary { color:var(--text); border:1px solid var(--line-strong); background:var(--elevated); }
+    .private-owner-foot { color:var(--muted); font:11px/1.6 Lora,serif; margin:22px 0 0; }
+    .private-owner-error { color:var(--secondary); text-align:center; padding:36px 26px; }
+    .private-owner-error h1 { color:var(--text); font:700 23px Cinzel,serif; }
+  `;
+  const style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+  document.body.classList.add('private-owner-mode');
+  document.body.innerHTML = `<main class="private-owner-shell"><section class="private-owner-panel"><div class="private-owner-error"><h1>Verifying private seal…</h1><p>Please wait while the Keeper checks this invitation.</p></div></section></main>`;
+
+  const showError = (heading, message) => {
+    document.body.innerHTML = `<main class="private-owner-shell"><section class="private-owner-panel"><div class="private-owner-error"><div class="private-owner-eyebrow">PEOPLEBOOK · PRIVATE CARD</div><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(message)}</p></div></section></main>`;
+  };
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/functions/v1/get-owner-card`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SUPABASE_ANON_KEY
+      },
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer',
+      body: JSON.stringify({ token })
+    });
+    if (!response.ok) {
+      showError('Seal expired or revoked', 'This private card is unavailable. Ask the owner to show you a current QR code.');
+      return;
+    }
+
+    const owner = await response.json();
+    const name = typeof owner.display_name === 'string' ? owner.display_name.trim() : '';
+    const instagramRaw = typeof owner.instagram === 'string' ? owner.instagram.trim() : '';
+    const whatsappRaw = typeof owner.whatsapp === 'string' ? owner.whatsapp.trim() : '';
+    const safePhotoUrl = (() => {
+      const raw = typeof owner.photo_url === 'string' ? owner.photo_url.trim() : '';
+      if (!raw) return '';
+      try {
+        const u = new URL(raw, SUPABASE_URL);
+        const expectedOrigin = new URL(SUPABASE_URL).origin;
+        return u.protocol === 'https:' && u.origin === expectedOrigin &&
+          u.pathname.startsWith('/storage/v1/object/sign/owner-card-portraits/') ? u.href : '';
+      } catch { return ''; }
+    })();
+    const portraitMarkup = safePhotoUrl
+      ? `<img src="${escapeHtml(safePhotoUrl)}" alt="Portrait" referrerpolicy="no-referrer">`
+      : buildShieldSvg('Soft', '#DFAC4A', '#1B1511', 76);
+
+    const safeInstagram = (() => {
+      if (!instagramRaw) return '';
+      const normalized = normalizeInstagram(instagramRaw);
+      try {
+        const u = new URL(normalized);
+        return u.protocol === 'https:' && ['instagram.com', 'www.instagram.com'].includes(u.hostname.toLowerCase()) ? u.href : '';
+      } catch { return ''; }
+    })();
+    const safeWhatsApp = (() => {
+      if (!whatsappRaw) return '';
+      const normalized = normalizeWhatsApp(whatsappRaw);
+      try {
+        const u = new URL(normalized);
+        return u.protocol === 'https:' && ['wa.me', 'www.whatsapp.com', 'whatsapp.com', 'api.whatsapp.com'].includes(u.hostname.toLowerCase()) ? u.href : '';
+      } catch { return ''; }
+    })();
+
+    const links = [
+      safeInstagram ? `<a class="private-owner-link primary" href="${escapeHtml(safeInstagram)}" target="_blank" rel="noopener noreferrer">Open Instagram</a>` : '',
+      safeWhatsApp ? `<a class="private-owner-link secondary" href="${escapeHtml(safeWhatsApp)}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>` : ''
+    ].filter(Boolean).join('');
+
+    document.body.innerHTML = `
+      <main class="private-owner-shell">
+        <section class="private-owner-panel">
+          <div class="private-owner-art"><div class="private-owner-avatar">${portraitMarkup}</div></div>
+          <div class="private-owner-content">
+            <div class="private-owner-eyebrow">PEOPLEBOOK · PRIVATE CARD</div>
+            <h1 class="private-owner-name">${escapeHtml(name || 'Connect With Me')}</h1>
+            <p class="private-owner-copy">A personal contact card shared with you by its owner.</p>
+            <div class="private-owner-links">${links || '<p class="private-owner-copy">The owner has not added any contact links yet.</p>'}</div>
+            <p class="private-owner-foot">This card is private to people who have its QR invitation. The owner can revoke access at any time.</p>
+          </div>
+        </section>
+      </main>`;
+  } catch (error) {
+    console.error('Private card verification failed');
+    showError('Could not verify this seal', 'Please check your connection and try scanning again.');
+  }
+})();
