@@ -705,7 +705,9 @@ $('profileForm').addEventListener('submit', async e => {
    automatically in HTTP requests or normal referrer headers. The token is sent
    only in the POST body to the verification Edge Function. */
 (async function openPrivateOwnerCardIfRequested() {
-  const fragment = location.hash.startsWith('#') ? location.hash.slice(1) : '';
+  const fragment = decodeURIComponent(
+    location.hash.startsWith('#') ? location.hash.slice(1) : ''
+  );
   const token = new URLSearchParams(fragment).get('card');
   if (!token) return;
 
