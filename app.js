@@ -361,12 +361,16 @@ function normalizeInstagram(input) {
 function normalizeWhatsApp(input) {
   const value = input.trim();
   if (!value) return '';
-  if (/^(https?:\/\/|whatsapp:)/i.test(value)) return value;
+  if (/^https?:\/\//i.test(value)) return value;
+  if (/^(wa\.me|www\.wa\.me|api\.whatsapp\.com|www\.whatsapp\.com|whatsapp\.com)\//i.test(value)) {
+    return `https://${value}`;
+  }
+  if (/^whatsapp:/i.test(value)) return value;
   const international = value.startsWith('+') || value.startsWith('00');
   if (!international) return value;
   let digits = value.replace(/\D/g, '');
   if (value.startsWith('00')) digits = digits.slice(2);
-  return digits.length >= 7 ? `https://wa.me/${digits}` : value;
+  return digits.length >= 7 && digits.length <= 15 ? `https://wa.me/${digits}` : value;
 }
 
 function preview() {
